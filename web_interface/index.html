@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interface Client/Serveur FIFO</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🎯 Interface Client/Serveur FIFO</h1>
+            <p>Contrôle et surveillance du système de communication par tubes nommés</p>
+        </header>
+
+        <div class="status-panel">
+            <div class="status-item">
+                <span class="status-label">Serveur C:</span>
+                <span id="server-status" class="status offline">🔴 Hors ligne</span>
+            </div>
+            <div class="status-item">
+                <span class="status-label">Dernière activité:</span>
+                <span id="last-activity">-</span>
+            </div>
+        </div>
+<!-- Ajoutez cette section après le status-panel -->
+<div class="clients-panel">
+    <h2>👥 Clients Actifs</h2>
+    <div class="clients-header">
+        <span>Clients connectés: <span id="active-clients-count">0</span></span>
+        <button id="stopAllClients" class="btn btn-warning">🛑 Tout Arrêter</button>
+    </div>
+    <div id="clients-panel" class="clients-list">
+        <!-- Les clients actifs apparaîtront ici -->
+    </div>
+</div>
+        <div class="control-panel">
+            <h2>🎮 Contrôles</h2>
+            
+            <div class="form-group">
+                <label for="requestCount">Nombre de requêtes (1-100):</label>
+                <input type="number" id="requestCount" min="1" max="100" value="5">
+            </div>
+
+            <div class="button-group">
+                <button id="startServer" class="btn btn-primary">🚀 Démarrer Serveur</button>
+                <button id="stopServer" class="btn btn-danger" disabled>🛑 Arrêter Serveur</button>
+                <button id="sendRequest" class="btn btn-success" disabled>📤 Envoyer Requête</button>
+                <button id="clearLog" class="btn btn-secondary">🗑️ Effacer Logs</button>
+            </div>
+        </div>
+
+        <div class="results-panel">
+            <h2>📊 Résultats en Temps Réel</h2>
+            <div class="stats">
+                <div class="stat-item">
+                    <span class="stat-label">Requêtes envoyées:</span>
+                    <span id="sent-count">0</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">Réponses reçues:</span>
+                    <span id="received-count">0</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">Taux de succès:</span>
+                    <span id="success-rate">0%</span>
+                </div>
+            </div>
+
+            <div class="log-container">
+                <div class="log-header">
+                    <h3>📝 Journal d'activité</h3>
+                    <button id="toggleLog" class="btn btn-small">🔽 Réduire</button>
+                </div>
+                <div id="logContent" class="log-content">
+                    <!-- Les logs apparaîtront ici -->
+                </div>
+            </div>
+
+            <div class="details-panel">
+                <h3>🔍 Détails des Réponses</h3>
+                <div id="responseDetails" class="response-details">
+                    <!-- Détails des réponses apparaîtront ici -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
